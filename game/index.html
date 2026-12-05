@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDMELD — Rival Traders</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<noscript><p class="noScript">Wordmeld needs JavaScript to trade — please enable it and reload.</p></noscript>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brandWord">WORDMELD</span>
+      <span id="brandSub">Rival Traders &mdash; buy letters, meld the blend, out-earn the floor.</span>
+    </div>
+    <div id="hud">
+      <div class="hudBox"><span class="hudLabel">ROUND</span><span class="hudValue" id="hudRound">1 / 5</span></div>
+      <div class="hudBox"><span class="hudLabel">TOTAL PROFIT</span><span class="hudValue" id="hudProfit">$0</span></div>
+      <div class="hudBox"><span class="hudLabel">STREAK</span><span class="hudValue" id="hudStreak">&times;0</span></div>
+    </div>
+  </header>
+
+  <div class="eventBanner" id="eventBanner">CALM MARKET</div>
+
+  <div class="rivalsStrip" id="rivalsStrip"></div>
+
+  <section id="roundPanel">
+    <div id="parents">
+      <span class="parentWord" id="parentA">SMOKE</span>
+      <span id="plusSign">+</span>
+      <span class="parentWord" id="parentB">FOG</span>
+      <span id="arrowSign">&rarr;</span>
+      <span id="blendSlots"></span>
+    </div>
+    <div id="clueLine">Clue: <span id="clueText">dirty haze over a city</span></div>
+    <div id="hintLine"></div>
+    <div id="valueLine">
+      <span>Blend value <b id="blendValue">$0</b></span>
+      <span>Spent <b id="spentValue">$0</b></span>
+      <span>Profit if sold <b id="profitNow">$0</b></span>
+      <span>Unspent budget does not carry over</span>
+    </div>
+  </section>
+
+  <section id="marketSection">
+    <div id="marketHead">
+      <span id="marketTitle">THE MARKET</span>
+      <span id="marketHint">click a tile, or press its letter key, to buy</span>
+      <span id="budgetBox">BUDGET <b id="budgetValue">$60</b></span>
+    </div>
+    <div id="marketGrid"></div>
+  </section>
+
+  <section id="traySection">
+    <div id="trayHead">
+      <span id="trayTitle">YOUR WORD</span>
+      <span id="trayHint">click a letter to return it for a full refund</span>
+      <span id="pressesBox">PRESSES <b id="pressesValue">&bull;&bull;&bull;</b></span>
+    </div>
+    <div id="tray"></div>
+    <div id="trayActions">
+      <button class="primaryBtn" id="meldBtn">MELD &amp; SELL &#9654;</button>
+      <button class="ghostBtn" id="hintBtn">HINT $8 (H)</button>
+      <button class="ghostBtn" id="clearBtn">CLEAR</button>
+      <button class="ghostBtn" id="howtoBtn">HOW TO PLAY</button>
+      <button class="ghostBtn" id="soundBtn">SOUND: ON</button>
+    </div>
+    <div id="messageLine"></div>
+  </section>
+
+  <section id="logSection">
+    <div id="logTitle">TRADING LOG <span id="logHint">every round you finish lands here</span></div>
+    <ul id="tradeLog"></ul>
+  </section>
+
+  <footer id="footNote">Wordmeld — an original word market game. Two rivals trade the same stall and bid prices up. Prices shift every round. Words are checked against the game's own book of real English blends.</footer>
+</div>
+
+<div class="overlay hidden" id="soldBanner">
+  <div class="overlayCard">
+    <div id="soldTitle">SOLD!</div>
+    <div id="soldDetail"></div>
+    <button class="primaryBtn" id="nextRoundBtn">NEXT ROUND &#9654;</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endScreen">
+  <div class="overlayCard">
+    <div id="endTitle">MARKET CLOSED</div>
+    <div id="endDetail"></div>
+    <button class="primaryBtn" id="againBtn">PLAY AGAIN &#9654;</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="howtoModal">
+  <div class="overlayCard howtoCard">
+    <div class="howtoKicker">A WORD GAME WITH A TWIST</div>
+    <h2>How to play Wordmeld</h2>
+    <ol>
+      <li><b>Two words walk in.</b> Each round hands you a pair &mdash; say SMOKE + FOG &mdash; and a clue. Your job: guess the one word they melt into.</li>
+      <li><b>Buy the letters.</b> The blend hides on the market stall. Click a tile, or press its letter key, to buy it into your word. Prices move every round &mdash; rare letters cost more, and each round brings a market event.</li>
+      <li><b>Meld and sell.</b> Press MELD (or Enter). A right blend sells at once: the longer the blend and the hotter your streak, the more it pays. Profit is sale minus what you spent, so buy smart.</li>
+      <li><b>Watch the colours.</b> Every meld is judged letter by letter: <span class="sw green">green</span> means the right letter in the right spot, <span class="sw amber">amber</span> means the letter is in the blend but misplaced, <span class="sw grey">grey</span> means it is not in the blend at all.</li>
+      <li><b>Mind your presses.</b> A wrong meld costs one of 3 presses. Lose all three and the round ends with no sale. Five rounds, then the market closes.</li>
+      <li><b>Beat the rivals.</b> MIRA and OTTO trade the same stall: every letter they buy costs $1 more for you, and their profits are the scoreboard. Out-earn them both to win the floor.</li>
+    </ol>
+    <p class="howtoExample">Example: SMOKE + FOG, clue &ldquo;dirty haze over a city&rdquo; &rarr; buy S, M, O, G and meld SMOG.</p>
+    <p class="howtoKeys">Keyboard: letters buy &middot; Enter melds &middot; Backspace returns the last letter &middot; H hints &middot; M mutes &middot; Esc closes</p>
+    <button class="primaryBtn" id="howtoCloseBtn">START MELDING &#9654;</button>
+  </div>
+</div>
+
+<div class="overlay" id="startScreen">
+  <div class="overlayCard startCard">
+    <div class="howtoKicker">A WORD GAME ABOUT MAKING NEW WORDS &mdash; AND SELLING THEM</div>
+    <h1>WORDMELD</h1>
+    <p class="startTag">Two words go in. One new word comes out. Buy its letters, meld it, sell it for profit — and out-earn the two rivals trading beside you.</p>
+    <div class="startExample"><span class="parentWord">SMOKE</span> + <span class="parentWord">FOG</span> &rarr; <span class="blendWord">SMOG</span></div>
+    <p class="startRules">Five rounds. A fresh budget every round. Two rivals bid the prices up — out-earn them both. Prices move, events bend the market, and every meld is judged letter by letter.</p>
+    <button class="primaryBtn bigBtn" id="startBtn">START TRADING &#9654;</button>
+    <button class="ghostBtn" id="startHowtoBtn">HOW TO PLAY</button>
+  </div>
+</div>
+
+<div class="hidden" id="test-results"></div>
+
+<script src="blends.js"></script>
+<script src="market.js"></script>
+<script src="game.js"></script>
+<script src="render.js"></script>
+<script src="input.js"></script>
+</body>
+</html>
